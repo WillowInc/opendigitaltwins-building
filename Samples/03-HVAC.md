@@ -38,7 +38,7 @@ Every example in this document follows the same rule for zone air sensors and se
 
 2. The HVAC Zone carries one of each. One zone, one loop, one Zone Air Temperature Sensor and one of each setpoint. Where several units serve the zone, they share those points through the zone; none of them carries a copy.
 
-3. The unit keeps the points which describe the unit: discharge air temperature, discharge airflow and airflow setpoints, damper position, fan run state, reheat state. These stay capabilities of the unit, hosted by its controller as usual. Valve position points are capabilities of the valve component which feeds the unit's coil, as shown in Asset Components.
+3. The unit keeps the points which describe the unit: discharge air temperature, discharge airflow and airflow setpoints, damper position, fan run state. These stay capabilities of the unit, hosted by its controller as usual. Reheat and heating level and stage points, such as the Reheat Level State, are capabilities of the unit's Reheat Coil or Heating Coil, and valve position points are capabilities of the valve which feeds that coil, as shown in Asset Components, Coil and Valve Points.
 
 4. Where a controller has several physical zone temperature inputs, the zone's single sensor is the value the controller controls to, or a calculated aggregate of the inputs where the controller does not emit one. The raw inputs may still be modeled as Zone Air Temperature Sensors, as capabilities of the asset which physically hosts them, so that each reading is kept; they are not capabilities of the HVAC Zone. HVAC Multi-Zone Room above shows this.
 
