@@ -81,6 +81,11 @@ def s(*v):
 def box(cx, cy, text, color, w=200, h=96):
     """A twin. Returns its edges (l, r, t, b) and centre (cx, cy) for the helpers below."""
     x0, y0, x1, y1 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+    tb = d.multiline_textbbox((0, 0), text, font=BOX_FONT, align="center", spacing=3 * S)
+    tw, th = (tb[2] - tb[0]) / S, (tb[3] - tb[1]) / S
+    if tw > w - 28 or th > h - 24:
+        print("WARNING: text too big for its box, pass a larger w= or h=: %r (text %dx%d, box %dx%d)"
+              % (text, tw, th, w, h))
     d.rounded_rectangle(s(x0, y0, x1, y1), radius=18 * S, fill="white", outline=color, width=6 * S)
     d.multiline_text(s(cx, cy), text, font=BOX_FONT, fill=TEXT, anchor="mm", align="center", spacing=3 * S)
     return dict(l=x0, r=x1, t=y0, b=y1, cx=cx, cy=cy)
@@ -129,27 +134,39 @@ def related_side(source, target, text, num=None):
         callout(mx, target["cy"] + 24, num)
 
 
-def related_up(sources, target, bus_y, text, num=None):
-    """sources (below) <text> target (above): verticals up to a bus at bus_y, one arrow into target."""
+def related_up(sources, target, text, bus_y=None, num=None):
+    """sources (below) <text> target (above): verticals up to a bus, one arrow into target.
+
+    bus_y is the height of the horizontal bus joining several sources; it defaults to
+    midway between them and the target.
+    """
+    if bus_y is None:
+        bus_y = (sources[0]["t"] + target["b"]) / 2
     for c in sources:
         line(c["cx"], c["t"], c["cx"], bus_y)
     if len(sources) > 1:
         line(sources[0]["cx"], bus_y, sources[-1]["cx"], bus_y)
     arrow(target["cx"], bus_y, target["cx"], target["b"] + 2)
-    my = (bus_y + target["b"]) / 2
+    my = (sources[0]["t"] + target["b"]) / 2
     label(target["cx"] - 16, my, text, anchor="rm")
     if num:
         callout(target["cx"] + 28, my, num)
 
 
-def related_down(sources, target, bus_y, text, num=None):
-    """sources (above) <text> target (below): verticals down to a bus at bus_y, one arrow into target."""
+def related_down(sources, target, text, bus_y=None, num=None):
+    """sources (above) <text> target (below): verticals down to a bus, one arrow into target.
+
+    bus_y is the height of the horizontal bus joining several sources; it defaults to
+    midway between them and the target.
+    """
+    if bus_y is None:
+        bus_y = (sources[0]["b"] + target["t"]) / 2
     for c in sources:
         line(c["cx"], c["b"], c["cx"], bus_y)
     if len(sources) > 1:
         line(sources[0]["cx"], bus_y, sources[-1]["cx"], bus_y)
     arrow(target["cx"], bus_y, target["cx"], target["t"] - 2)
-    my = (bus_y + target["t"]) / 2
+    my = (sources[0]["b"] + target["t"]) / 2
     label(target["cx"] - 16, my, text, anchor="rm")
     if num:
         callout(target["cx"] + 28, my, num)
@@ -196,8 +213,9 @@ def legend(x0, y0=40):
 
 
 # --- the diagram -----------------------------------------------------------------
-# Replace everything from here to the legend. This placeholder is the duct heater
-# example: HVAC Zone isFedBy Duct Heater isFedBy VAV Box isFedBy Air Handling Unit.
+# Replace everything from here to the legend, and the docstring at the top. This
+# placeholder is the duct heater example: HVAC Zone isFedBy Duct Heater isFedBy
+# VAV Box isFedBy Air Handling Unit.
 
 # air path along the top: the box is fed by the AHU
 ahu = box(220, 110, "Air Handling Unit", ASSET)
@@ -207,7 +225,7 @@ capabilities_of(vav, [box(1180, 110, "Discharge\nAirflow Sensor", CAPABILITY)])
 
 # the heater is fed by the box, and has a coil component
 heater = box(760, 400, "Duct Heater", ASSET)
-related_up([heater], vav, 250, "isFedBy\n(substance: SupplyAir)", num=2)
+related_up([heater], vav, "isFedBy\n(substance: SupplyAir)", num=2)
 coil = box(340, 400, "Heating Coil", ASSET)
 related_side(coil, heater, "isPartOf", num=3)
 capabilities_of(heater, [box(1180, 340, "Discharge Air\nTemperature Sensor", CAPABILITY),
@@ -215,11 +233,14 @@ capabilities_of(heater, [box(1180, 340, "Discharge Air\nTemperature Sensor", CAP
 
 # the zone is fed by the heater, and carries the zone air points
 zone = box(760, 720, "HVAC Zone", SPACE)
-related_up([zone], heater, 580, "isFedBy\n(substance: SupplyAir)", num=1)
-capabilities_of(zone, [box(1180, 660, "Zone Air\nTemperature Sensor", CAPABILITY),
-                       box(1180, 780, "Zone Air\nTemperature Setpoint", CAPABILITY)], num=4)
+related_up([zone], heater, "isFedBy\n(substance: SupplyAir)", num=1)
+capabilities_of(zone, [box(1190, 660, "Zone Air\nTemperature Sensor", CAPABILITY, w=220),
+                       box(1190, 780, "Zone Air\nTemperature Setpoint", CAPABILITY, w=220)], num=4)
 
 legend(W - 320)
+
+if "<Say in two to five" in (__doc__ or ""):
+    print("WARNING: the docstring is still the template's. Say what this diagram shows.")
 
 out = img.resize((W, H), Image.LANCZOS)
 out.save(os.path.abspath(OUT), optimize=True)

@@ -31,7 +31,7 @@ Only the diagrams drawn or redrawn since October 2026 have a script. The older o
 
 ### 1. Start from the latest main
 
-Work in a checkout of `WillowInc/opendigitaltwins-building`, on a new branch cut from a freshly fetched `origin/main`. The Samples change often, and a stale checkout means redrawing a picture that has already moved on.
+Work in a checkout of `WillowInc/opendigitaltwins-building`, on a new branch cut from a freshly fetched `origin/main`. The Samples change often, and a stale checkout means redrawing a picture that has already moved on. If the user has already put you on a branch or in a worktree for this change, stay there, and check it is not behind `origin/main` for the section you are touching.
 
 ### 2. Find the section and its image
 
@@ -41,15 +41,30 @@ Then check `Samples/Images/Source/` for a script with that name.
 
 - **Script exists:** edit it.
 - **No script (a legacy image):** write one. Look at the existing image, reproduce what it shows in a new script, then make the change. Tell the user the whole picture is being redrawn in the current style, because the diff will replace the image, and ask before dropping anything the old picture showed.
-- **New diagram:** copy `assets/diagram_template.py` from this skill to `Samples/Images/Source/<Name>.py`. Name it like its neighbours: topic, then `-ExampleN` (`HVACDuctHeater-Example1`, `Metering-MakeupWater-Example1`). The template names its output after its own filename, so the rename is all it needs.
+- **New diagram:** copy `assets/diagram_template.py` from this skill to `Samples/Images/Source/<Name>.py`. Name it like its neighbours: topic, then `-ExampleN` (`HVACDuctHeater-Example1`, `Metering-MakeupWater-Example1`). For N, take the next number after the highest existing example of that topic. The template names its output after its own filename, so the rename is all it needs. Give the new section a heading that names the pattern the way its neighbours do ("Duct Heater with No Terminal Unit"), and put it next to the sections it is closest to.
+
+When the request is "same as an existing example, but…", start from that example's script and keep its boxes, so the two read as a pair. Leave a box out only when it would be wrong for the variant, and say which you left out and why.
 
 ### 3. Check every relationship against the DTDL before drawing
 
-A diagram is a claim about the ontology. Before drawing or changing an arrow, open the model files under `Ontology/` and confirm:
+A diagram is a claim about the ontology. Before drawing or changing an arrow, look up every model that will be a box. The model files are deep under `Ontology/` in folders with spaces in their names, and most relationships are declared on an ancestor, so use the lookup script bundled with this skill instead of searching by hand:
 
-- **The models exist** with the names on the boxes. A display name on a box is the model's name with spaces ("Discharge Air Temperature Sensor" for `DischargeAirTemperatureSensor`).
-- **The relationship exists on the source model or one it extends**, and its target allows the model at the other end. Walk the `extends` chain; most relationships are declared on an ancestor.
+```
+python .claude/skills/ontology-sample-diagram/scripts/show_model.py HotWaterDuctHeater "Heating Coil" HVACZone
+```
+
+For each model it prints the file, the chain of models it extends, and every relationship it can be the source of: the name, the target, which ancestor declares it, and the allowed substance values. A name that matches nothing lists the models whose names contain it, which is how to find the real spelling (`DischargeAirFlowSensor`, though the box says "Discharge Airflow Sensor").
+
+Confirm four things:
+
+- **The models exist.** The text on a box is the model's name with spaces.
+- **The relationship exists on the source model or one it extends**, and its target allows the model at the other end. `isPartOf` on an asset targets Asset, for example, so an asset cannot be part of a space.
+- **The substance is allowed for that source.** The list differs by model: an HVAC Zone can only be fed air substances, while equipment can be fed water, steam, electricity and more. Use a value exactly as the script prints it.
 - **The direction is right.** Read every arrow as a sentence, source first: "HVAC Zone isFedBy Duct Heater". The arrowhead points at the target, the thing doing the feeding or the whole a part belongs to. So air flows AHU → box → zone, and the arrows point zone → box → AHU. This is the easiest thing to get backwards, and the one that matters most downstream.
+
+The DTDL cannot settle direction for the most common arrows. `isFedBy`, `isCapabilityOf`, `servedBy` and `hostedBy` have no target (the script shows "any twin"), so the ontology allows them between any two twins, either way round. For these the authority is the Samples themselves: find the existing section that shows the same pattern (Asset Components for a coil and its valve, Where Zone Air Points Belong for zone points) and follow it. In the report at the end, cite that section for each such arrow, and say so when no existing section covers it, because then the new diagram is setting the standard and a reviewer needs to know.
+
+Where two models both fit a box (a general one and a more specific one), use the one the neighbouring sections use for the same thing. If nothing settles it, pick one, and tell the user which other model you considered.
 
 If the user's request contradicts the DTDL or another Samples section, stop and say so with the model file quoted. Do not draw a relationship the ontology does not allow.
 
@@ -70,24 +85,24 @@ Keep the docstring at the top of the script current. It says in a few sentences 
 
 ### 5. Render and look at it
 
-Run the script, then open the PNG and actually look at it. Drawing by coordinates fails silently, so check for:
+Run the script, then open the PNG and actually look at it. A script made from the template prints a warning when text is too big for its box, and that is the only thing it catches; everything else about drawing by coordinates fails silently, so check for:
 
-- text running outside its box (make the box wider with `w=`, or break the line)
+- text running outside or touching its box (make the box wider with `w=`, or break the line)
 - a label sitting on a line or on another label
 - a callout covering text or an arrowhead
 - a line passing through a box it is not connected to
-- the legend overlapping the drawing, or empty canvas left on one side
+- the legend overlapping the drawing, or a wide band of empty canvas (trim `W` and move the legend in)
 - every arrowhead on the end the DTDL check said it should be
 
-Fix and re-render until it is clean. To compare against the committed image without overwriting it, pass an output path: `python Samples/Images/Source/Name.py preview.png` (scripts made from the template accept this; delete the preview afterwards).
+Fix and re-render until it is clean. When changing an existing diagram, compare against the committed image before overwriting it. A script made from the template takes an output path for this (`python Samples/Images/Source/Name.py preview.png`; delete the preview afterwards). The scripts written before the template do not, and their helpers have slightly different names (`fed_by_up` where the template has `related_up`), so read the script you are editing before reusing a call from another.
 
 ### 6. Bring the markdown in line
 
-Update the numbered list under the image so it matches the picture one for one: a callout for every item that points at something, and no callout without an item. Renumber both if an item is added or removed.
+Update the numbered list under the image so it matches the picture one for one: a callout for every item, and no callout without an item. An item about what not to model still gets a callout, placed on the twin it concerns, as the duct heater example does for the box that has no relationship to the zone. Renumber both if an item is added or removed.
 
 Write the items the way the existing ones are written: name the twins, state the relationship as a sentence ("The HVAC Zone isFedBy the Duct Heater"), and say why. Where a pattern is easy to get wrong, say what not to do.
 
-Then search the other `Samples/*.md` files for the same pattern. A rule shown in one section is often restated in another (zone air points, coil and valve components, fan groups), and both need to agree.
+Then search the other `Samples/*.md` files for the same pattern. A rule shown in one section is often restated in another (zone air points, coil and valve components, fan groups), and both need to agree. Where an older section describes in words what the new diagram now shows, add a short pointer to the new section, and list that edit in the report so the reviewer sees it.
 
 ### 7. Commit and open a draft PR
 
@@ -99,4 +114,4 @@ Open the PR in `WillowInc/opendigitaltwins-building` as a draft. The repo's code
 
 ## What to tell the user at the end
 
-Show the rendered image, list each relationship in it as a sentence with the model file that backs it, quote the numbered list as it now reads, and give the PR link. Say plainly if anything could not be confirmed against the DTDL.
+Show the rendered image, list each relationship in it as a sentence with the model file that backs it (and, for a relationship with no target, the Samples section that sets its direction), quote the numbered list as it now reads, and give the PR link if one was opened. Say plainly if anything could not be confirmed, and list the choices you made that the request did not settle, such as which of two models you used or a box you left out.
