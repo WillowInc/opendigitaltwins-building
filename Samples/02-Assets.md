@@ -58,6 +58,20 @@ Asset components are parts of an asset that have their own identity. This is a f
 
 3. When there are hydronic coils that are components of an equipment, they will often have an associated valve to control flow to the coil. The position command and feedback points for the valve will typically be hosted on the same controller as the equipment. Regardless of the actual real-world location of the valve, in this scenario we use the `isFedBy` relationship, rather than an `isPartOf`, to indicate that the valve feeds the coil.
 
+### Coil and Valve Points
+
+The points which say how hard a coil is working are capabilities of the coil, or of the valve which feeds it. They are never capabilities of the equipment the coil is part of, whether that is an Air Handling Unit, Fan Coil Unit, VAV Box, Chilled Beam or Duct Heater.
+
+1. For a hydronic coil (chilled water, hot water or steam), a coil output which is a hardware analog output wired to the valve actuator is the valve's command. It is a Valve Position Actuator on the valve which feeds the coil. Valve position feedback is a Valve Position State on the same valve, and a two-position valve uses the Valve Open Actuator and Valve Open State.
+
+2. A coil output which is a software value in the controller, for example a heating or cooling signal which the controller passes on to the valve or heater, is the coil's level. It is a Cooling Level Actuator or Heating Level Actuator on the coil, using the Reheat or Preheat model where the coil is a Reheat Coil or Preheat Coil. Level feedback, such as the Reheat Level State on a Reheat Coil, is a capability of the coil in the same way.
+
+3. Electric, DX and gas coils have no valve. A modulating output is a Level Actuator or Level State on the coil, and a staged output is a Stage Actuator on the coil, with its stage number in `categorizationProperties.stage`.
+
+4. A signal is modeled once. A point which is the valve's command is not also modeled as the coil's level. A coil carries at most one of each level point, and a valve at most one of each position point.
+
+5. A level point is only modeled where the coil component is modeled. Terminal units without a coil, such as a cooling-only VAV Box or a dual duct box, often publish a cooling or heating percentage. That value is the controller's control loop output, which resets the airflow setpoint or positions a damper, and is not the level of any coil. It is not modeled as a Cooling Level or Heating Level point on the unit.
+
 ### Heat Exchangers
 
 ![AssetComponent-Example1](Images/AssetComponents-Example2.png)
