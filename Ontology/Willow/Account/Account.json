@@ -27,6 +27,17 @@
     },
     {
       "@type": "Relationship",
+      "description": {
+        "en": "Indicates that an entity is included in some Collection, e.g., a Building is included in a RealEstate, or a Room is included in an Apartment."
+      },
+      "displayName": {
+        "en": "included in"
+      },
+      "name": "includedIn",
+      "target": "dtmi:com:willowinc:Collection;1"
+    },
+    {
+      "@type": "Relationship",
       "name": "hasSettings",
       "displayName": {
         "en": "has settings"
@@ -118,6 +129,18 @@
       "name": "code",
       "displayName": {
         "en": "Code"
+      },
+      "writable": true,
+      "schema": "string"
+    },
+    {
+      "@type": "Property",
+      "name": "generalLedgerAccountCode",
+      "displayName": {
+        "en": "General Ledger Account Code"
+      },
+      "description": {
+        "en": "A code set by the account holder that identifies the general ledger account to which charges against this account are allocated, sometimes referred to as a charge code, e.g. 0-500060-52005."
       },
       "writable": true,
       "schema": "string"

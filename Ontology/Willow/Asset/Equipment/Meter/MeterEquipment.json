@@ -18,6 +18,17 @@
       },
       "name": "isLinkedTo",
       "target": "dtmi:com:willowinc:UtilityAccount;1"
+    },
+    {
+      "@type": "Component",
+      "name": "serviceAddress",
+      "displayName": {
+        "en": "Service Address"
+      },
+      "description": {
+        "en": "The address of the premise where the utility service measured by this meter is delivered, as recorded by the utility provider. This may differ from the address of the building the meter serves, and meters linked to the same utility account may have different service addresses."
+      },
+      "schema": "dtmi:com:willowinc:Address;1"
     }
   ],
   "@context": [

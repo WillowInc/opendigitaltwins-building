@@ -11,7 +11,17 @@
     "dtmi:com:willowinc:Organization;1"
   ],
   "contents": [
-
+    {
+      "@type": "Component",
+      "name": "paymentAddress",
+      "displayName": {
+        "en": "Payment Address"
+      },
+      "description": {
+        "en": "The address to which payments owed to the company should be sent, such as a utility company's remittance address for bill payments."
+      },
+      "schema": "dtmi:com:willowinc:Address;1"
+    }
   ],
   "@context": [
     "dtmi:dtdl:context;3"
