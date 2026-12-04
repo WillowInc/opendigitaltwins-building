@@ -82,7 +82,7 @@ Every example in this document follows the same rule for zone air sensors and se
 
 3. The airflow and damper points are capabilities of the valve, not of the snorkel. The Air Flow Sensor and the Damper Position Actuator are shown here; an Air Flow Setpoint, where the controller exposes one, belongs on the valve as well. The Snorkel Exhaust has no capabilities in this arrangement.
 
-4. Snorkels are usually held at a constant exhaust airflow. That fixed flow is recorded on the Snorkel Exhaust as its Design Minimum Airflow and Design Maximum Airflow properties, set to the same value.
+4. A snorkel's exhaust airflow is not modulated. Some snorkels are held at a constant airflow: that fixed flow is recorded on the Snorkel Exhaust as its Design Minimum Airflow and Design Maximum Airflow properties, set to the same value, as shown here. Others are switched on and off by the user, from a wall switch or a manual damper at the arm: for those, Design Minimum Airflow is 0 and Design Maximum Airflow is the design airflow.
 
 5. The room's General Exhaust VAV Airflow Control Valve isFedBy the HVAC Pressurization Zone directly, with no hood between them, and feeds the same Exhaust Fan. The snorkel's airflow counts toward the room's exhaust alongside it, so the zone's supply and exhaust only balance when the snorkel is related to the zone.
 
