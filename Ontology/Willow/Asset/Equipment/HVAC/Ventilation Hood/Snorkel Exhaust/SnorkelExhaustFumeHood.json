@@ -1,0 +1,21 @@
+{
+  "@id": "dtmi:com:willowinc:SnorkelExhaustFumeHood;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Snorkel Exhaust"
+  },
+  "description": {
+    "en": "A local exhaust capture point on a flexible or articulated arm, positioned over a bench or instrument. It has no enclosure, sash or face velocity control, and is usually held at a constant exhaust airflow by its own exhaust valve or tied directly into an exhaust fan."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:VentilationHood;1"
+  ],
+  "contents": [
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3",
+    "dtmi:dtdl:extension:quantitativeTypes;1",
+    "dtmi:dtdl:extension:annotation;1",
+    "dtmi:dtdl:extension:overriding;1"
+  ]
+}
