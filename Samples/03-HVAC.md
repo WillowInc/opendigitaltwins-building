@@ -64,7 +64,7 @@ Every example in this document follows the same rule for zone air sensors and se
 
 2. The isFedBy relationships indicated the direction of the airflow. The Supply VAV Airflow Control Valves bring fresh air into the space while the General/Fume Exhaust VAV Airflow Control Valves exhaust air out of the space.
 
-3. Ventilation Hoods, such as Fume Hoods or Biological Safety Cabinets, may also be located in the space, in which case the zone first feeds the hood, which then feeds its Fume Exhaust VAV Airflow Control Valve. A Biological Safety Cabinet is a sibling of the Fume Hood under Ventilation Hood, not a type of Fume Hood, and takes the same position in the exhaust path.
+3. Ventilation Hoods, such as Fume Hoods or Biological Safety Cabinets, may also be located in the space, in which case the zone first feeds the hood, which then feeds its Fume Exhaust VAV Airflow Control Valve. A Biological Safety Cabinet is a sibling of the Fume Hood under Ventilation Hood, not a type of Fume Hood, and takes the same position in the exhaust path. So does a Snorkel Exhaust - see Snorkel Exhaust with Its Own Exhaust Valve below.
 
 4. The Exhaust VAV Control Valves across many zones often feed a common exhaust fan manifold which is shown as the Fan Group (HVAC). This equipment group consists of several Exhaust Fans that are staged and typically provide redundancy to the critical system.
 
@@ -72,11 +72,25 @@ Every example in this document follows the same rule for zone air sensors and se
 
 6. Similarly, each of the assets and asset groups shown in this example have capabilities associated with them. For simplicity on a few of these capabilities are shown such as the Face Velocity Setpoint on the Fume Hood or the Damper Position Actuator on the Supply VAV Airflow Control Valve.
 
+### Snorkel Exhaust with Its Own Exhaust Valve
+
+![HVACSnorkelExhaust-Example1](Images/HVACSnorkelExhaust-Example1.png)
+
+1. A snorkel is a local exhaust capture point on a flexible arm over a bench or instrument. It is modeled as a Snorkel Exhaust, which is a type of Ventilation Hood and a sibling of the Fume Hood, not a type of Fume Hood: it has no sash, bypass or face velocity control. The Snorkel Exhaust isFedBy the HVAC Pressurization Zone of the room it draws air from, in the same way a Fume Hood is in the HVAC Pressurization Zone example above.
+
+2. Where the snorkel has its own airflow valve, the Fume Exhaust VAV Airflow Control Valve isFedBy the Snorkel Exhaust. Use the Fume Exhaust valve, not the General Exhaust valve or the parent Exhaust VAV Airflow Control Valve, because the snorkel captures fumes at the source. Do not model the valve on its own with no Snorkel Exhaust: nothing would then say the valve serves a snorkel. The Fume Exhaust valve feeds the Exhaust Fan, or the Fan Group (HVAC) where the fans are manifolded as in the example above.
+
+3. The airflow and damper points are capabilities of the valve, not of the snorkel. The Air Flow Sensor and the Damper Position Actuator are shown here; an Air Flow Setpoint, where the controller exposes one, belongs on the valve as well. The Snorkel Exhaust has no capabilities in this arrangement.
+
+4. A snorkel's exhaust airflow is not modulated. Some snorkels are held at a constant airflow: that fixed flow is recorded on the Snorkel Exhaust as its Design Minimum Airflow and Design Maximum Airflow properties, set to the same value, as shown here. Others are switched on and off by the user, from a wall switch or a manual damper at the arm: for those, Design Minimum Airflow is 0 and Design Maximum Airflow is the design airflow.
+
+5. The room's General Exhaust VAV Airflow Control Valve isFedBy the HVAC Pressurization Zone directly, with no hood between them, and feeds the same Exhaust Fan. The snorkel's airflow counts toward the room's exhaust alongside it, so the zone's supply and exhaust only balance when the snorkel is related to the zone.
+
 ### Exhaust Fan with a Bypass Damper
 
 ![HVACExhaustBypassDamper-Example1](Images/HVACExhaustBypassDamper-Example1.png)
 
-1. Some laboratory exhaust fans serve a single point of capture, such as a ventilated table or a snorkel, and hold a constant duct static pressure. A Bypass Damper, sometimes called a bleed-in damper, modulates to draw room air into the duct as the flow through the point of capture changes. A snorkel is modeled as a Snorkel Exhaust Fume Hood. Only a snorkel tied directly into the exhaust fan, as shown here, has no exhaust valve. A snorkel with its own exhaust valve follows the HVAC Pressurization Zone example above instead: the zone feeds the snorkel, which feeds a Fume Exhaust VAV Airflow Control Valve.
+1. Some laboratory exhaust fans serve a single point of capture, such as a ventilated table or a snorkel, and hold a constant duct static pressure. A Bypass Damper, sometimes called a bleed-in damper, modulates to draw room air into the duct as the flow through the point of capture changes. A snorkel is modeled as a Snorkel Exhaust. Only a snorkel tied directly into the exhaust fan, as shown here, has no exhaust valve. A snorkel with its own exhaust valve follows the Snorkel Exhaust with Its Own Exhaust Valve example above instead: the zone feeds the snorkel, which feeds a Fume Exhaust VAV Airflow Control Valve.
 
 2. The isFedBy relationships indicate the direction of the airflow, as in the HVAC Pressurization Zone example. The Exhaust Fan isFedBy both the Bypass Damper and the Ventilation Hood.
 
