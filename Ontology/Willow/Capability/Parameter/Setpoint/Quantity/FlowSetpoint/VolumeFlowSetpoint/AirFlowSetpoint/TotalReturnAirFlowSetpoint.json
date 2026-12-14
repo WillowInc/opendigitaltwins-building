@@ -1,0 +1,16 @@
+{
+  "@id": "dtmi:com:willowinc:TotalReturnAirFlowSetpoint;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Total Return Air Flow Setpoint"
+  },
+  "description": {"en": "The desired value for the total volume flow of return air"},
+  "extends" : [
+    "dtmi:com:willowinc:ReturnAirFlowSetpoint;1"
+  ],
+  "contents": [
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}
