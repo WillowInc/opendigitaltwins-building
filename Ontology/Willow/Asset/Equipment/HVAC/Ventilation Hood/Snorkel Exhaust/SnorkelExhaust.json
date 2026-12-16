@@ -1,0 +1,18 @@
+{
+  "@id": "dtmi:com:willowinc:SnorkelExhaust;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Snorkel Exhaust"
+  },
+  "description": {
+    "en": "A local exhaust capture point on a flexible or articulated arm, positioned over a bench or instrument. It is exhausted at a fixed airflow, or switched on and off by the user, through its own exhaust valve or a direct connection to an exhaust fan."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:VentilationHood;1"
+  ],
+  "contents": [
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

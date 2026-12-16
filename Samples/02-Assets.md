@@ -48,8 +48,28 @@ Systems are another means of giving identity to a collection of assets which are
 
 Asset components are parts of an asset that have their own identity. This is a flexible way to model assets that can have a variety of configurations and quantities of types of components.
 
+### Air Handling Units
+
 ![AssetComponent-Example1](Images/AssetComponents-Example1.png)
 
 1. The `isPartOf` relationship is used between two assets to define the Asset-Component hierarchy. In this example, there is a Supply Fan and Exhaust Fan that are part of (components of) the Air Handling Unit. The ontology does not put any constraints on which types of assets can be components of an asset. In other words, the defintion of "asset component" is defined purely by the isPartOf relationship.
 
 2. When capabilities are associated with a component, they are directly related to the component twin.
+
+3. When there are hydronic coils that are components of an equipment, they will often have an associated valve to control flow to the coil. The position command and feedback points for the valve will typically be hosted on the same controller as the equipment. Regardless of the actual real-world location of the valve, in this scenario we use the `isFedBy` relationship, rather than an `isPartOf`, to indicate that the valve feeds the coil.
+
+### Heat Exchangers
+
+![AssetComponent-Example1](Images/AssetComponents-Example2.png)
+
+1. Heat Exchangers and Transformers have Primary and Secondary Sides as shown in this image. While these aren't often considered servicable components like other assets, we define them using the same `isPartOf` relationship.
+2. This allows the corresponding capabilities for the 4 connection points of entering/leaving to be defined as shown in the diagram for EnteringWaterTemperatureSensor and LeavingWaterTemperatureSensor for each side.
+3. Energy Recovery Devices follow the same pattern, but because both of their streams are air rather than water, the two sides are named for the airstreams they carry: an `EnergyRecoveryDeviceSupplySide` and an `EnergyRecoveryDeviceExhaustSide`, each related to the device with `isPartOf`. The entering/leaving capabilities for each side are hosted on the side twin in the same way.
+
+![AssetComponent-Example3](Images/AssetComponents-Example3.png)
+
+1. The Primary and Secondary Sides are part of the Heat Exchanger, as described above.
+2. When a heat exchanger side has a control valve, the valve feeds the side, so we use the `isFedBy` relationship (Heat Exchanger Primary Side isFedBy Heating Hot Water Valve) rather than an `isPartOf`. This mirrors the coil and valve pattern shown for Air Handling Units. The valve is never modeled as part of the side. Steam valves such as the `OneThirdSteamValve` and `TwoThirdsSteamValve` follow the same pattern, with each valve feeding the side, as do the chilled water equivalents `OneThirdChilledWaterValve` and `TwoThirdsChilledWaterValve`.
+3. The valve position command and feedback points, such as the ValvePositionActuator and ValvePositionState, are capabilities of the valve twin.
+4. The entering/leaving temperature sensors remain capabilities of the side twin, so the side carries the thermal performance and the valve carries the control.
+5. The same pattern applies to an HVAC Heat Exchanger Group. The `HeatExchangerGroupPrimarySide` and `HeatExchangerGroupSecondarySide` are part of the group, and a control valve feeding the group side is modeled as Heat Exchanger Group Primary Side isFedBy Valve.

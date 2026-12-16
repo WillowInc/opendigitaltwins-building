@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:VolumeBaseline;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Volume Baseline"
+  },
+  "description": {
+    "en": "A baseline which has values that are a volume quantity."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:QuantityBaseline;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

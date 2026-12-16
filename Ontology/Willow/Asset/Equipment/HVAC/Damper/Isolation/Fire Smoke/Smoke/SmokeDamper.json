@@ -1,0 +1,15 @@
+{
+  "@id": "dtmi:com:willowinc:SmokeDamper;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Smoke Damper"
+  },
+  "extends" : [
+    "dtmi:com:willowinc:IsolationDamper;1"
+  ],
+  "contents": [
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

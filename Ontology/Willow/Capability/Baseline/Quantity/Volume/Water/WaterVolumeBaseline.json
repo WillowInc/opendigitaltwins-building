@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:WaterVolumeBaseline;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Water Volume Baseline"
+  },
+  "description": {
+    "en": "A baseline which has values that are a water volume quantity, such as the volume of water a water meter is predicted to measure over a period."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:VolumeBaseline;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

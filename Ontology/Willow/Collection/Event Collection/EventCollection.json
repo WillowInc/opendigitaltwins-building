@@ -2,7 +2,7 @@
   "@id": "dtmi:com:willowinc:EventCollection;1",
   "@type": "Interface",
   "displayName": {
-    "en": "Space Collection"
+    "en": "Event Collection"
   },
   "extends" : [
     "dtmi:com:willowinc:Collection;1"
