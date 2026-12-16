@@ -30,11 +30,14 @@ jobs:
           # cannot inject shell commands.
           INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
-          if ! echo "$INPUT_VERSION" | grep -qE '^[0-9]+(\.[0-9]+){1,3}(-[0-9A-Za-z.-]+)?$'; then
-            echo "::error::'$INPUT_VERSION' is not a valid NuGet version (e.g. 1.0.2.0 or 1.1.0-preview.1)"
+          # 2-4 numeric parts, no leading zeros, no prerelease suffix: the same
+          # format merge_dtdl.yml can later bump. The raw input is never echoed.
+          if ! [[ "$INPUT_VERSION" =~ ^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){1,3}$ ]]; then
+            echo "::error::The version input is not valid; expected major.minor[.build[.revision]], e.g. 1.0.2.0"
             exit 1
           fi
-          sed -i -E "s#<version>[^<]*</version>#<version>${INPUT_VERSION}</version>#" Metadata/Willow.Ontology.DTDLv3.nuspec
+          # Only the first <version> element (the package version) is changed.
+          sed -i -E "0,/<version>/s#<version>[^<]*</version>#<version>${INPUT_VERSION}</version>#" Metadata/Willow.Ontology.DTDLv3.nuspec
           echo "newVersion=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
       - name: Create PR
         env:
@@ -48,12 +51,16 @@ jobs:
           git config user.email "admin@willowinc.com"
           git config user.name "Auto Generated"
           BRANCH="auto/$NEW_VERSION"
-          git checkout -B "$BRANCH"
+          # Never overwrite an existing branch (it may carry review fixes).
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "::error::Branch $BRANCH already exists; merge or delete it first."
+            exit 1
+          fi
+          git checkout -b "$BRANCH"
           git add Metadata/Willow.Ontology.DTDLv3.nuspec
           git commit -m "Set .nuspec version to $NEW_VERSION"
-          git push --force --set-upstream origin "$BRANCH"
-          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')" ]; then
-            gh pr create --head "$BRANCH" --base "${{ github.event.repository.default_branch }}" \
-              --title "Set .nuspec version to $NEW_VERSION" \
-              --body "Automated .nuspec version bump to $NEW_VERSION."
-          fi
+          git push --set-upstream origin "$BRANCH"
+          # Target the branch the workflow was run from, as create-pull-request did.
+          gh pr create --head "$BRANCH" --base "$GITHUB_REF_NAME" \
+            --title "Set .nuspec version to $NEW_VERSION" \
+            --body "Automated .nuspec version bump to $NEW_VERSION."

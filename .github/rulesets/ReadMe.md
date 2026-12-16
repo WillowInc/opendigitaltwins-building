@@ -13,7 +13,7 @@ request can be merged into the default branch.
 
 Grants the GitHub Actions app (`Integration`, id `15368`) a bypass on that ruleset. This is
 required, not incidental: [`merge_dtdl.yml`](../workflows/merge_dtdl.yml) opens and immediately
-merges its own `auto/<version>` version-bump PR using `GITHUB_TOKEN`. GitHub does not trigger
+merges its own `auto/ontology-republish` PR (regenerated artifact plus version bump) using `GITHUB_TOKEN`. GitHub does not trigger
 workflow runs for events raised by `GITHUB_TOKEN`, so `Validate DTDL` never runs on those PRs and
 would otherwise block the merge forever. The bypass lets that one automated flow through; PRs
 opened by people are still gated.

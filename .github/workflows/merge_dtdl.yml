@@ -41,14 +41,16 @@ jobs:
       run: |
         NUSPEC=Metadata/Willow.Ontology.DTDLv3.nuspec
         CURRENT=$(sed -nE 's#.*<version>([^<]+)</version>.*#\1#p' "$NUSPEC" | head -n1)
-        if ! echo "$CURRENT" | grep -qE '^[0-9]+(\.[0-9]+){0,3}$'; then
-          echo "::error::Cannot bump revision of nuspec version '$CURRENT'"
+        # Same format manually_set_version.yml accepts: 2-4 numeric parts, no leading zeros.
+        if ! [[ "$CURRENT" =~ ^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){1,3}$ ]]; then
+          echo "::error::Cannot bump revision of the nuspec version; expected major.minor[.build[.revision]]"
           exit 1
         fi
         # Bump the 4th (revision) component, padding to major.minor.build.revision.
         IFS=. read -r MAJOR MINOR BUILD REVISION <<< "$CURRENT"
-        NEW="${MAJOR}.${MINOR:-0}.${BUILD:-0}.$(( ${REVISION:-0} + 1 ))"
-        sed -i -E "s#<version>[^<]*</version>#<version>${NEW}</version>#" "$NUSPEC"
+        NEW="${MAJOR}.${MINOR}.${BUILD:-0}.$(( 10#${REVISION:-0} + 1 ))"
+        # Only the first <version> element (the package version) is changed.
+        sed -i -E "0,/<version>/s#<version>[^<]*</version>#<version>${NEW}</version>#" "$NUSPEC"
         echo "Bumped nuspec version $CURRENT -> $NEW"
         echo "newVersion=$NEW" >> "$GITHUB_OUTPUT"
     - name: Commit regenerated artifact and open/update publish PR
