@@ -15,6 +15,10 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      id-token: write  # required for NuGet Trusted Publishing (GitHub OIDC)
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -31,5 +35,14 @@ jobs:
           cp Metadata/ReadMe.md build/
       - name: 'Run nuget pack'
         run: dotnet pack build/Willow.Ontology.DTDLv3.csproj -o build
+      # Exchange the GitHub OIDC token for a short-lived (1 hour) nuget.org API key.
+      # Done right before the push so the key can't expire first.
+      - name: NuGet login (OIDC → temp API key)
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: nuget-login
+        with:
+          user: ${{ secrets.NUGET_USER }}  # nuget.org profile name, not an email address
       - name: 'Publish to nuget.org'
-        run: dotnet nuget push build/*.nupkg -s "${{ env.NUGET_FEED_URL }}" --skip-duplicate -k ${{ secrets.NUGET_API_KEY }} 
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push build/*.nupkg -s "${{ env.NUGET_FEED_URL }}" --skip-duplicate -k "$NUGET_API_KEY"
