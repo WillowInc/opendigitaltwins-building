@@ -33,12 +33,24 @@ jobs:
       run: dotnet build Tools/DTDLMerger/DTDLMerger.csproj
     - name: Run DTDL Merger on Willow Ontology DTDLv3
       run: dotnet run --project Tools/DTDLMerger/DTDLMerger.csproj Ontology/Willow/ > Metadata/Willow.Ontology.DTDLv3.jsonld
+    # Plain shell instead of a third-party action: the repo's Actions allowlist
+    # pins third-party actions to specific versions, so dependency bumps of such
+    # actions made this workflow fail to start (startup_failure).
     - name: Set .nuspec version
       id: set-version
-      uses: vers-one/dotnet-project-version-updater@v1.8
-      with:
-        files: "Metadata/*.nuspec"
-        version: bump-revision
+      run: |
+        NUSPEC=Metadata/Willow.Ontology.DTDLv3.nuspec
+        CURRENT=$(sed -nE 's#.*<version>([^<]+)</version>.*#\1#p' "$NUSPEC" | head -n1)
+        if ! echo "$CURRENT" | grep -qE '^[0-9]+(\.[0-9]+){0,3}$'; then
+          echo "::error::Cannot bump revision of nuspec version '$CURRENT'"
+          exit 1
+        fi
+        # Bump the 4th (revision) component, padding to major.minor.build.revision.
+        IFS=. read -r MAJOR MINOR BUILD REVISION <<< "$CURRENT"
+        NEW="${MAJOR}.${MINOR:-0}.${BUILD:-0}.$(( ${REVISION:-0} + 1 ))"
+        sed -i -E "s#<version>[^<]*</version>#<version>${NEW}</version>#" "$NUSPEC"
+        echo "Bumped nuspec version $CURRENT -> $NEW"
+        echo "newVersion=$NEW" >> "$GITHUB_OUTPUT"
     - name: Commit regenerated artifact and open/update publish PR
       run: |
         git config user.email "admin@willowinc.com"
