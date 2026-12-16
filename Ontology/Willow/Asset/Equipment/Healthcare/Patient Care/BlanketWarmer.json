@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:BlanketWarmer;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Blanket Warmer"
+  },
+  "description": {
+    "en": "A heated cabinet used in healthcare facilities to warm blankets, linens, and sometimes fluids to a controlled temperature before use."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientCareEquipment;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}
