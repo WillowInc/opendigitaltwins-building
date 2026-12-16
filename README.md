@@ -98,6 +98,24 @@ For more in-depth examples of common scenarios, visit the [Samples](Samples).
 
 These include diagrams and accompanying narratives to learn how to organize the data, what models should be used when creating twins, and the types of relationships between the twins.
 
+## Publishing the NuGet package
+
+The ontology is published to nuget.org as [WillowInc.Ontology.DTDLv3](https://www.nuget.org/packages/WillowInc.Ontology.DTDLv3) by the [push_to_nuget.yml](.github/workflows/push_to_nuget.yml) workflow. It runs when a GitHub release (or pre-release) is published, and maintainers can also run it by hand from the Actions tab.
+
+Publishing uses [NuGet Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing), so no long-lived nuget.org API key is stored in this repository:
+
+1. The job is granted `id-token: write`, which lets GitHub issue an OIDC token that identifies this repository and workflow.
+2. The `NuGet/login` action exchanges that token with nuget.org for a temporary API key, valid for one hour.
+3. `dotnet nuget push` uses the temporary key, which expires shortly after the run.
+
+nuget.org only issues a key when a Trusted Publishing policy on the package's owning organization matches this repository and the workflow file name `push_to_nuget.yml`. The login step also needs the `NUGET_USER` repository secret, which holds the nuget.org profile name of a member of that organization. Maintainers with the right access manage the policy on nuget.org and the secret in the repository settings.
+
+Things to know before changing the workflow:
+
+- **Renaming or moving `push_to_nuget.yml` stops publishing** until the nuget.org policy is updated to the new file name.
+- **Keep `NuGet/login` pinned to a full commit SHA**, because that step can obtain publish credentials.
+- **Never add an API key, token or account detail to this repository.** It is public, so anything committed, including workflow logs and issues, is visible to everyone. Put sensitive values in repository secrets.
+
 ## Frequency Asked Questions
 
 **How do I determine which model to use when deciding between a model which extends another?**
