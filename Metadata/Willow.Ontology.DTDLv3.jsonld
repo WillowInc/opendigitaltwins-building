@@ -28,6 +28,17 @@
       },
       {
         "@type": "Relationship",
+        "description": {
+          "en": "Indicates that an entity is included in some Collection, e.g., a Building is included in a RealEstate, or a Room is included in an Apartment."
+        },
+        "displayName": {
+          "en": "included in"
+        },
+        "name": "includedIn",
+        "target": "dtmi:com:willowinc:Collection;1"
+      },
+      {
+        "@type": "Relationship",
         "name": "hasSettings",
         "displayName": {
           "en": "has settings"
@@ -119,6 +130,18 @@
         "name": "code",
         "displayName": {
           "en": "Code"
+        },
+        "writable": true,
+        "schema": "string"
+      },
+      {
+        "@type": "Property",
+        "name": "generalLedgerAccountCode",
+        "displayName": {
+          "en": "General Ledger Account Code"
+        },
+        "description": {
+          "en": "A code set by the account holder that identifies the general ledger account to which charges against this account are allocated, sometimes referred to as a charge code, e.g. 0-500060-52005."
         },
         "writable": true,
         "schema": "string"
@@ -878,6 +901,17 @@
           "en": "owned by"
         },
         "target": "dtmi:com:willowinc:Agent;1"
+      },
+      {
+        "@type": "Relationship",
+        "name": "hasHeartbeat",
+        "displayName": {
+          "en": "has heartbeat"
+        },
+        "description": {
+          "en": "Represents the heartbeat relationship to a Heartbeat for monitoring and diagnostics."
+        },
+        "target": "dtmi:com:willowinc:Heartbeat;1"
       },
       {
         "@type": "Property",
@@ -2416,6 +2450,17 @@
         "displayName": {
           "en": "is controlled by"
         }
+      },
+      {
+        "@type": "Relationship",
+        "name": "hasHeartbeat",
+        "displayName": {
+          "en": "has heartbeat"
+        },
+        "description": {
+          "en": "Represents the heartbeat relationship to a Heartbeat for monitoring and diagnostics."
+        },
+        "target": "dtmi:com:willowinc:Heartbeat;1"
       },
       {
         "@type": "Property",
@@ -5891,6 +5936,20 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:AccountCollection;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Account Collection"
+    },
+    "extends": [
+      "dtmi:com:willowinc:Collection;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:Actuator;1",
     "@type": "Interface",
     "displayName": {
@@ -8960,7 +9019,7 @@
     "@id": "dtmi:com:willowinc:EventCollection;1",
     "@type": "Interface",
     "displayName": {
-      "en": "Space Collection"
+      "en": "Event Collection"
     },
     "extends": [
       "dtmi:com:willowinc:Collection;1"
@@ -9026,6 +9085,35 @@
         },
         "writable": true,
         "schema": "float"
+      }
+    ],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:Heartbeat;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Heartbeat"
+    },
+    "description": {
+      "en": "A regular signal sent by a device or system to indicate that it is functioning properly. A heartbeat can be used to monitor the health of a system and detect any issues or failures in real-time."
+    },
+    "extends": [
+      "dtmi:com:willowinc:Capability;1"
+    ],
+    "contents": [
+      {
+        "@type": "Relationship",
+        "name": "upstreamHeartbeat",
+        "displayName": {
+          "en": "upstream heartbeat"
+        },
+        "description": {
+          "en": "Represents the upstream heartbeat signal for monitoring and diagnostics."
+        },
+        "target": "dtmi:com:willowinc:Heartbeat;1"
       }
     ],
     "@context": [
@@ -13934,7 +14022,19 @@
     "extends": [
       "dtmi:com:willowinc:Organization;1"
     ],
-    "contents": [],
+    "contents": [
+      {
+        "@type": "Component",
+        "name": "paymentAddress",
+        "displayName": {
+          "en": "Payment Address"
+        },
+        "description": {
+          "en": "The address to which payments owed to the company should be sent, such as a utility company\u0027s remittance address for bill payments."
+        },
+        "schema": "dtmi:com:willowinc:Address;1"
+      }
+    ],
     "@context": [
       "dtmi:dtdl:context;3"
     ]
@@ -16676,6 +16776,17 @@
         },
         "name": "isLinkedTo",
         "target": "dtmi:com:willowinc:UtilityAccount;1"
+      },
+      {
+        "@type": "Component",
+        "name": "serviceAddress",
+        "displayName": {
+          "en": "Service Address"
+        },
+        "description": {
+          "en": "The address of the premise where the utility service measured by this meter is delivered, as recorded by the utility provider. This may differ from the address of the building the meter serves, and meters linked to the same utility account may have different service addresses."
+        },
+        "schema": "dtmi:com:willowinc:Address;1"
       }
     ],
     "@context": [
@@ -24426,6 +24537,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:FlowBaseline;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Flow Baseline"
+    },
+    "description": {
+      "en": "A baseline which has values that are a flow rate quantity."
+    },
+    "extends": [
+      "dtmi:com:willowinc:QuantityBaseline;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:FlowProvenState;1",
     "@type": "Interface",
     "displayName": {
@@ -30474,6 +30602,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:VolumeBaseline;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Volume Baseline"
+    },
+    "description": {
+      "en": "A baseline which has values that are a volume quantity."
+    },
+    "extends": [
+      "dtmi:com:willowinc:QuantityBaseline;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:VolumeSensor;1",
     "@type": "Interface",
     "displayName": {
@@ -32636,6 +32781,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:VentilationHood;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:BlanketWarmer;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Blanket Warmer"
+    },
+    "description": {
+      "en": "A heated cabinet used in healthcare facilities to warm blankets, linens, and sometimes fluids to a controlled temperature before use."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientCareEquipment;1"
     ],
     "contents": [],
     "@context": [
@@ -43134,6 +43296,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:SnorkelExhaust;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Snorkel Exhaust"
+    },
+    "description": {
+      "en": "A local exhaust capture point on a flexible or articulated arm, positioned over a bench or instrument. It is exhausted at a fixed airflow, or switched on and off by the user, through its own exhaust valve or a direct connection to an exhaust fan."
+    },
+    "extends": [
+      "dtmi:com:willowinc:VentilationHood;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:SO2AirQualitySensor;1",
     "@type": "Interface",
     "displayName": {
@@ -45653,6 +45832,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:WaterFlowBaseline;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Water Flow Baseline"
+    },
+    "description": {
+      "en": "A baseline which has values that are a water flow rate quantity, such as the flow a water meter is predicted to measure."
+    },
+    "extends": [
+      "dtmi:com:willowinc:FlowBaseline;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:WaterFlowProvenState;1",
     "@type": "Interface",
     "displayName": {
@@ -45890,6 +46086,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:PlumbingWaterTreatment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:WaterVolumeBaseline;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Water Volume Baseline"
+    },
+    "description": {
+      "en": "A baseline which has values that are a water volume quantity, such as the volume of water a water meter is predicted to measure over a period."
+    },
+    "extends": [
+      "dtmi:com:willowinc:VolumeBaseline;1"
     ],
     "contents": [],
     "@context": [
@@ -46475,6 +46688,23 @@
     },
     "description": {
       "en": "The desired airflow expressed as a percentage of the airflow high limit parameter"
+    },
+    "extends": [
+      "dtmi:com:willowinc:PercentSetpoint;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:AirflowRangePercentSetpoint;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Airflow Range Percent Setpoint"
+    },
+    "description": {
+      "en": "The desired airflow expressed as a percentage of the range between the airflow low limit and high limit parameters"
     },
     "extends": [
       "dtmi:com:willowinc:PercentSetpoint;1"
@@ -56339,23 +56569,6 @@
     "contents": [],
     "@context": [
       "dtmi:dtdl:context;3"
-    ]
-  },
-  {
-    "@id": "dtmi:com:willowinc:SnorkelExhaustFumeHood;1",
-    "@type": "Interface",
-    "displayName": {
-      "en": "Snorkel Exhaust Fume Hood"
-    },
-    "extends": [
-      "dtmi:com:willowinc:FumeHood;1"
-    ],
-    "contents": [],
-    "@context": [
-      "dtmi:dtdl:context;3",
-      "dtmi:dtdl:extension:quantitativeTypes;1",
-      "dtmi:dtdl:extension:annotation;1",
-      "dtmi:dtdl:extension:overriding;1"
     ]
   },
   {
