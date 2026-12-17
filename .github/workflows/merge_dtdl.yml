@@ -22,6 +22,7 @@ jobs:
       contents: write       # push the publish branch, merge
       pull-requests: write  # open and merge the publish PR
       actions: write        # dispatch and watch Validate DTDL
+      statuses: write       # report the Validate DTDL result on the PR commit
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -93,9 +94,12 @@ jobs:
         echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
     # main requires the 'Validate DTDL' check. The pull_request run GitHub
     # creates for this bot-authored PR is held for manual approval
-    # (action_required), so dispatch the same workflow on the PR branch; a
-    # workflow_dispatch run is not held, and its 'Validate DTDL' check on the
-    # PR's head commit satisfies the rule.
+    # (action_required), so dispatch the same workflow on the PR branch
+    # (dispatched runs are not held) and wait for it. Checks from a
+    # workflow_dispatch run do not count toward a ruleset's required checks,
+    # so on success report the result as a 'Validate DTDL' commit status on
+    # the PR's head commit, linked to the run; commit statuses created with
+    # GITHUB_TOKEN do count.
     - name: Validate DTDL on the publish PR
       if: steps.publish.outputs.pr != ''
       timeout-minutes: 30
@@ -121,6 +125,11 @@ jobs:
           echo "::error::Validate DTDL failed on the publish PR: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN"
           exit 1
         }
+        gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+          -f state=success \
+          -f context='Validate DTDL' \
+          -f description='Passed in dispatched Validate DTDL run' \
+          -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN" > /dev/null
     - name: Merge publish PR
       if: steps.publish.outputs.pr != ''
       env:

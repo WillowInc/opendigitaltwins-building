@@ -17,9 +17,12 @@ PR with `GITHUB_TOKEN`, so the PR's author is `github-actions[bot]`. GitHub does
 maintainer approves it, so on its own the PR waits for a person.
 
 To avoid that, `merge_dtdl.yml` starts `validate_dtdl.yml` itself with `workflow_dispatch` on the
-PR branch. Dispatched runs are not held for approval, and that run's `Validate DTDL` check on the
-PR's head commit satisfies this ruleset. The workflow waits for it, then merges the PR. If
-validation fails, the Merge DTDL run fails and the PR stays open.
+PR branch; dispatched runs are not held for approval. Checks from a `workflow_dispatch` run do not
+count toward a ruleset's required checks, so when that run passes, `merge_dtdl.yml` reports a
+`Validate DTDL` **commit status** on the PR's head commit, linked to the run. Commit statuses
+created with `GITHUB_TOKEN` (attributed to GitHub Actions) do satisfy the ruleset. The workflow
+then merges the PR. If validation fails, no status is reported, the Merge DTDL run fails, and the
+PR stays open.
 
 No bypass for the bot is needed, and none should be added, so every publish PR is validated
 before it merges.
