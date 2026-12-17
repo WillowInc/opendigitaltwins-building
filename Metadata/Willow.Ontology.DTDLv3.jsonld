@@ -76447,6 +76447,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:TotalReturnAirFlowSensor;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Total Return Air Flow Sensor"
+    },
+    "description": {
+      "en": "The total volume flow of return air calculated from one or more sensors"
+    },
+    "extends": [
+      "dtmi:com:willowinc:ReturnAirFlowSensor;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:TVOCAirQualityAlarmSetpoint;1",
     "@type": "Interface",
     "displayName": {
@@ -82562,6 +82579,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:ExhaustAirFlowSetpoint;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:TotalReturnAirFlowSetpoint;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Total Return Air Flow Setpoint"
+    },
+    "description": {
+      "en": "The desired value for the total volume flow of return air"
+    },
+    "extends": [
+      "dtmi:com:willowinc:ReturnAirFlowSetpoint;1"
     ],
     "contents": [],
     "@context": [
