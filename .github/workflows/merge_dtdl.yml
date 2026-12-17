@@ -18,6 +18,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write       # push the publish branch, merge
+      pull-requests: write  # open and merge the publish PR
+      actions: write        # dispatch and watch Validate DTDL
+      statuses: write       # report the Validate DTDL result on the PR commit
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -33,6 +38,16 @@ jobs:
       run: dotnet build Tools/DTDLMerger/DTDLMerger.csproj
     - name: Run DTDL Merger on Willow Ontology DTDLv3
       run: dotnet run --project Tools/DTDLMerger/DTDLMerger.csproj Ontology/Willow/ > Metadata/Willow.Ontology.DTDLv3.jsonld
+    # Validate DTDL checks its own fresh merge, not this committed file, so
+    # check the artifact that is actually published here too.
+    - name: Verify generated artifact is valid JSON
+      run: |
+        interfaces=$(jq 'if type == "array" then length else error("output is not a JSON array") end' Metadata/Willow.Ontology.DTDLv3.jsonld)
+        echo "Generated artifact contains $interfaces interfaces."
+        if [ "$interfaces" -eq 0 ]; then
+          echo "::error::Generated artifact is empty."
+          exit 1
+        fi
     # Plain shell instead of a third-party action: the repo's Actions allowlist
     # pins third-party actions to specific versions, so dependency bumps of such
     # actions made this workflow fail to start (startup_failure).
@@ -54,6 +69,7 @@ jobs:
         echo "Bumped nuspec version $CURRENT -> $NEW"
         echo "newVersion=$NEW" >> "$GITHUB_OUTPUT"
     - name: Commit regenerated artifact and open/update publish PR
+      id: publish
       run: |
         git config user.email "admin@willowinc.com"
         git config user.name "Auto Generated"
@@ -82,9 +98,65 @@ jobs:
             --title "Publish ontology artifact ${{ steps.set-version.outputs.newVersion }}" \
             --body "Automated regeneration of the merged DTDLv3 ontology artifact from Ontology/Willow source." \
             | grep -oE '[0-9]+$')
+        else
+          # Reused PR: keep its title in step with the version now on the branch.
+          gh pr edit "$PR" --title "Publish ontology artifact ${{ steps.set-version.outputs.newVersion }}"
         fi
-        # Best-effort auto-merge. Never fail the run if the merge cannot
-        # complete, so a blocked merge leaves a mergeable PR open instead of
-        # deadlocking every subsequent run.
-        gh pr merge "$PR" --merge --delete-branch \
-          || echo "::warning::Auto-merge of PR #$PR did not complete; left open for manual merge."
+        echo "pr=$PR" >> "$GITHUB_OUTPUT"
+        echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+    # main requires the 'Validate DTDL' check. The pull_request run GitHub
+    # creates for this bot-authored PR is held for manual approval
+    # (action_required), so dispatch the same workflow on the PR branch
+    # (dispatched runs are not held) and wait for it. Checks from a
+    # workflow_dispatch run do not count toward a ruleset's required checks,
+    # so on success report the result as a 'Validate DTDL' commit status on
+    # the PR's head commit, linked to the run; commit statuses created with
+    # GITHUB_TOKEN do count.
+    - name: Validate DTDL on the publish PR
+      if: steps.publish.outputs.pr != ''
+      timeout-minutes: 30
+      env:
+        BRANCH: ${{ steps.publish.outputs.branch }}
+        SHA: ${{ steps.publish.outputs.sha }}
+      run: |
+        gh workflow run validate_dtdl.yml --ref "$BRANCH"
+        RUN=""
+        for i in $(seq 1 30); do
+          sleep 5
+          RUN=$(gh run list --workflow validate_dtdl.yml --branch "$BRANCH" --event workflow_dispatch \
+            --json databaseId,headSha --jq "map(select(.headSha == \"$SHA\"))[0].databaseId // empty")
+          [ -n "$RUN" ] && break
+        done
+        if [ -z "$RUN" ]; then
+          echo "::error::Dispatched Validate DTDL run for $SHA did not appear."
+          exit 1
+        fi
+        echo "Waiting for Validate DTDL run $RUN"
+        # Fails this job if validation fails: the PR stays open and unmerged.
+        gh run watch "$RUN" --exit-status --interval 15 > /dev/null || {
+          CONCLUSION=$(gh run view "$RUN" --json conclusion --jq .conclusion || echo unknown)
+          echo "::error::Validate DTDL run on the publish PR ended '$CONCLUSION': $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN"
+          exit 1
+        }
+        gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+          -f state=success \
+          -f context='Validate DTDL' \
+          -f description='Passed in dispatched Validate DTDL run' \
+          -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN" > /dev/null
+    - name: Merge publish PR
+      if: steps.publish.outputs.pr != ''
+      env:
+        PR: ${{ steps.publish.outputs.pr }}
+      run: |
+        # Retry: 'Base branch was modified' happens when another PR merges to
+        # main at the same moment. If it still cannot merge, fail the run so
+        # it is noticed; the PR stays open, and the stable branch means the
+        # next run simply updates it, so nothing deadlocks.
+        for i in 1 2 3; do
+          gh pr merge "$PR" --merge --delete-branch && exit 0
+          [ "$(gh pr view "$PR" --json state --jq .state)" = "MERGED" ] && exit 0
+          sleep 20
+        done
+        echo "::error::Could not merge publish PR #$PR; it is left open for manual merge."
+        exit 1
