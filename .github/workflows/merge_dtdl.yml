@@ -38,6 +38,16 @@ jobs:
       run: dotnet build Tools/DTDLMerger/DTDLMerger.csproj
     - name: Run DTDL Merger on Willow Ontology DTDLv3
       run: dotnet run --project Tools/DTDLMerger/DTDLMerger.csproj Ontology/Willow/ > Metadata/Willow.Ontology.DTDLv3.jsonld
+    # Validate DTDL checks its own fresh merge, not this committed file, so
+    # check the artifact that is actually published here too.
+    - name: Verify generated artifact is valid JSON
+      run: |
+        interfaces=$(jq 'if type == "array" then length else error("output is not a JSON array") end' Metadata/Willow.Ontology.DTDLv3.jsonld)
+        echo "Generated artifact contains $interfaces interfaces."
+        if [ "$interfaces" -eq 0 ]; then
+          echo "::error::Generated artifact is empty."
+          exit 1
+        fi
     # Plain shell instead of a third-party action: the repo's Actions allowlist
     # pins third-party actions to specific versions, so dependency bumps of such
     # actions made this workflow fail to start (startup_failure).
@@ -88,6 +98,9 @@ jobs:
             --title "Publish ontology artifact ${{ steps.set-version.outputs.newVersion }}" \
             --body "Automated regeneration of the merged DTDLv3 ontology artifact from Ontology/Willow source." \
             | grep -oE '[0-9]+$')
+        else
+          # Reused PR: keep its title in step with the version now on the branch.
+          gh pr edit "$PR" --title "Publish ontology artifact ${{ steps.set-version.outputs.newVersion }}"
         fi
         echo "pr=$PR" >> "$GITHUB_OUTPUT"
         echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -122,7 +135,8 @@ jobs:
         echo "Waiting for Validate DTDL run $RUN"
         # Fails this job if validation fails: the PR stays open and unmerged.
         gh run watch "$RUN" --exit-status --interval 15 > /dev/null || {
-          echo "::error::Validate DTDL failed on the publish PR: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN"
+          CONCLUSION=$(gh run view "$RUN" --json conclusion --jq .conclusion || echo unknown)
+          echo "::error::Validate DTDL run on the publish PR ended '$CONCLUSION': $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN"
           exit 1
         }
         gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" \

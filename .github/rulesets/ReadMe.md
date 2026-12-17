@@ -12,13 +12,16 @@ request can be merged into the default branch. Organization admins can bypass it
 ## How the automated publish PR gets through
 
 [`merge_dtdl.yml`](../workflows/merge_dtdl.yml) opens (or updates) the `auto/ontology-republish`
-PR with `GITHUB_TOKEN`, so the PR's author is `github-actions[bot]`. GitHub does create a
-`pull_request` run of `Validate DTDL` for that PR, but holds it as **action required** until a
-maintainer approves it, so on its own the PR waits for a person.
+PR with `GITHUB_TOKEN`, so the PR's author is `github-actions[bot]`. In this repo GitHub does
+create a `pull_request` run of `Validate DTDL` for that PR, but holds it as **action required**
+until a maintainer approves it (observed on the publish PRs in December 2026), so on its own the
+PR waits for a person.
 
 To avoid that, `merge_dtdl.yml` starts `validate_dtdl.yml` itself with `workflow_dispatch` on the
 PR branch; dispatched runs are not held for approval. Checks from a `workflow_dispatch` run do not
-count toward a ruleset's required checks, so when that run passes, `merge_dtdl.yml` reports a
+count toward a ruleset's required checks ([GitHub docs: troubleshooting required status
+checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)),
+so when that run passes, `merge_dtdl.yml` reports a
 `Validate DTDL` **commit status** on the PR's head commit, linked to the run. Commit statuses
 created with `GITHUB_TOKEN` (attributed to GitHub Actions) do satisfy the ruleset. The workflow
 then merges the PR. If validation fails, no status is reported, the Merge DTDL run fails, and the
