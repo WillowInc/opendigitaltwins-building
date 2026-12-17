@@ -54,6 +54,7 @@ jobs:
         echo "Bumped nuspec version $CURRENT -> $NEW"
         echo "newVersion=$NEW" >> "$GITHUB_OUTPUT"
     - name: Commit regenerated artifact and open/update publish PR
+      id: publish
       run: |
         git config user.email "admin@willowinc.com"
         git config user.name "Auto Generated"
@@ -83,8 +84,47 @@ jobs:
             --body "Automated regeneration of the merged DTDLv3 ontology artifact from Ontology/Willow source." \
             | grep -oE '[0-9]+$')
         fi
-        # Best-effort auto-merge. Never fail the run if the merge cannot
-        # complete, so a blocked merge leaves a mergeable PR open instead of
+        echo "pr=$PR" >> "$GITHUB_OUTPUT"
+        echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+    # main requires the 'Validate DTDL' check. The pull_request run GitHub
+    # creates for this bot-authored PR is held for manual approval
+    # (action_required), so dispatch the same workflow on the PR branch; a
+    # workflow_dispatch run is not held, and its 'Validate DTDL' check on the
+    # PR's head commit satisfies the rule.
+    - name: Validate DTDL on the publish PR
+      if: steps.publish.outputs.pr != ''
+      timeout-minutes: 30
+      env:
+        BRANCH: ${{ steps.publish.outputs.branch }}
+        SHA: ${{ steps.publish.outputs.sha }}
+      run: |
+        gh workflow run validate_dtdl.yml --ref "$BRANCH"
+        RUN=""
+        for i in $(seq 1 30); do
+          sleep 5
+          RUN=$(gh run list --workflow validate_dtdl.yml --branch "$BRANCH" --event workflow_dispatch \
+            --json databaseId,headSha --jq "map(select(.headSha == \"$SHA\"))[0].databaseId // empty")
+          [ -n "$RUN" ] && break
+        done
+        if [ -z "$RUN" ]; then
+          echo "::error::Dispatched Validate DTDL run for $SHA did not appear."
+          exit 1
+        fi
+        echo "Waiting for Validate DTDL run $RUN"
+        # Fails this job if validation fails: the PR stays open and unmerged.
+        gh run watch "$RUN" --exit-status --interval 15 > /dev/null
+    - name: Merge publish PR
+      if: steps.publish.outputs.pr != ''
+      env:
+        PR: ${{ steps.publish.outputs.pr }}
+      run: |
+        # Retry: 'Base branch was modified' happens when another PR merges to
+        # main at the same moment. Never fail the run if the merge cannot
+        # complete; a blocked merge leaves a mergeable PR open instead of
         # deadlocking every subsequent run.
-        gh pr merge "$PR" --merge --delete-branch \
-          || echo "::warning::Auto-merge of PR #$PR did not complete; left open for manual merge."
+        for i in 1 2 3; do
+          gh pr merge "$PR" --merge --delete-branch && exit 0
+          sleep 20
+        done
+        echo "::warning::Auto-merge of PR #$PR did not complete; left open for manual merge."
