@@ -18,6 +18,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write       # push the publish branch, merge
+      pull-requests: write  # open and merge the publish PR
+      actions: write        # dispatch and watch Validate DTDL
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -113,18 +117,23 @@ jobs:
         fi
         echo "Waiting for Validate DTDL run $RUN"
         # Fails this job if validation fails: the PR stays open and unmerged.
-        gh run watch "$RUN" --exit-status --interval 15 > /dev/null
+        gh run watch "$RUN" --exit-status --interval 15 > /dev/null || {
+          echo "::error::Validate DTDL failed on the publish PR: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN"
+          exit 1
+        }
     - name: Merge publish PR
       if: steps.publish.outputs.pr != ''
       env:
         PR: ${{ steps.publish.outputs.pr }}
       run: |
         # Retry: 'Base branch was modified' happens when another PR merges to
-        # main at the same moment. Never fail the run if the merge cannot
-        # complete; a blocked merge leaves a mergeable PR open instead of
-        # deadlocking every subsequent run.
+        # main at the same moment. If it still cannot merge, fail the run so
+        # it is noticed; the PR stays open, and the stable branch means the
+        # next run simply updates it, so nothing deadlocks.
         for i in 1 2 3; do
           gh pr merge "$PR" --merge --delete-branch && exit 0
+          [ "$(gh pr view "$PR" --json state --jq .state)" = "MERGED" ] && exit 0
           sleep 20
         done
-        echo "::warning::Auto-merge of PR #$PR did not complete; left open for manual merge."
+        echo "::error::Could not merge publish PR #$PR; it is left open for manual merge."
+        exit 1

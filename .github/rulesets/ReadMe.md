@@ -21,7 +21,8 @@ PR branch. Dispatched runs are not held for approval, and that run's `Validate D
 PR's head commit satisfies this ruleset. The workflow waits for it, then merges the PR. If
 validation fails, the Merge DTDL run fails and the PR stays open.
 
-No bypass is needed, and none should be added: the published ontology is always validated.
+No bypass for the bot is needed, and none should be added, so every publish PR is validated
+before it merges.
 
 ## Applying it
 
@@ -30,6 +31,13 @@ ruleset** — or `POST` it:
 
 ```powershell
 gh api -X POST repos/WillowInc/opendigitaltwins-building/rulesets --input .github/rulesets/main.json
+```
+
+To update the existing ruleset instead of creating a second one, `PUT` it by id:
+
+```powershell
+gh api repos/WillowInc/opendigitaltwins-building/rulesets --jq '.[] | "\(.id) \(.name)"'
+gh api -X PUT repos/WillowInc/opendigitaltwins-building/rulesets/<id> --input .github/rulesets/main.json
 ```
 
 `validate_dtdl.yml` must keep its `workflow_dispatch` trigger and its job name `Validate DTDL`,
