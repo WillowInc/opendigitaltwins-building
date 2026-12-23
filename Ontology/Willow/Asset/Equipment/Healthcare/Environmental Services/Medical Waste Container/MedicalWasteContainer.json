@@ -1,16 +1,17 @@
 {
-  "@id": "dtmi:com:willowinc:HazardousPharmaceuticalWasteContainer;1",
+  "@id": "dtmi:com:willowinc:MedicalWasteContainer;1",
   "@type": "Interface",
   "displayName": {
-    "en": "Hazardous Pharmaceutical Waste Container"
+    "en": "Medical Waste Container"
   },
   "description": {
-    "en": "A container used in healthcare settings to store hazardous pharmaceutical waste."
+    "en": "A container used in healthcare settings to collect and hold regulated medical waste for safe handling, transport, and disposal."
   },
   "extends" : [
     "dtmi:com:willowinc:HealthcareEnvironmentalServicesEquipment;1"
   ],
   "contents": [
+
   ],
   "@context": [
     "dtmi:dtdl:context;3"

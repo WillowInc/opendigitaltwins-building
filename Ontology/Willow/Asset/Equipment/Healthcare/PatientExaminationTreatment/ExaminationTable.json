@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:ExaminationTable;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Examination Table"
+  },
+  "description": {
+    "en": "A padded, height-adjustable table, manual or powered, on which a patient sits or lies during a physical examination or minor procedure."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+    "dtmi:com:willowinc:Table;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

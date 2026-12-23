@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:PharmaceuticalWasteContainer;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Pharmaceutical Waste Container"
+  },
+  "description": {
+    "en": "A container used in healthcare settings to collect unused, expired, or partially used pharmaceuticals for disposal."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:MedicalWasteContainer;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

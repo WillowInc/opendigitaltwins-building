@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:StretcherChair;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Stretcher Chair"
+  },
+  "description": {
+    "en": "A wheeled patient support that converts between a seated chair and a flat stretcher, used for transport, pre-operative and post-operative care, and recovery."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:Stretcher;1",
+    "dtmi:com:willowinc:Chair;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

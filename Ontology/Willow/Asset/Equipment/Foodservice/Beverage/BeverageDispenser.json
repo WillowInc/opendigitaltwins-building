@@ -1,0 +1,18 @@
+{
+  "@id": "dtmi:com:willowinc:BeverageDispenser;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Beverage Dispenser"
+  },
+  "description": {
+    "en": "A device used in foodservice settings to dispense chilled beverages, such as a soda fountain that mixes syrup with carbonated or still water on demand."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:BeverageEquipment;1"
+  ],
+  "contents": [
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:UltraLowTemperatureFreezer;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Ultra-Low Temperature Freezer"
+  },
+  "description": {
+    "en": "A freezer, generally of upright or chest form, that holds its contents at very low temperatures (typically -40°C to -86°C) for long-term storage of biological samples, vaccines, reagents, and other temperature-sensitive materials in laboratory, research, and healthcare settings."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:RefrigerationEquipment;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

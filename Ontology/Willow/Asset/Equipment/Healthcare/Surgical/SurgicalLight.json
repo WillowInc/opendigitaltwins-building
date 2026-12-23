@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:SurgicalLight;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Surgical Light"
+  },
+  "description": {
+    "en": "A high-intensity light used to illuminate the surgical site during operations, typically with one or more light heads on positionable arms mounted to the ceiling, and providing shadow control and sterile handles."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:SurgicalEquipment;1",
+    "dtmi:com:willowinc:Luminaire;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

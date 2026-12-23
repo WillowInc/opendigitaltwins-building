@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:ExaminationLight;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Examination Light"
+  },
+  "description": {
+    "en": "A positionable task light, mounted to the ceiling or wall or on a mobile stand, used to illuminate a patient during examinations and minor procedures."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+    "dtmi:com:willowinc:Luminaire;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}
