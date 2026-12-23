@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:FreestandingPatientLiftTrack;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Freestanding Patient Lift Track"
+  },
+  "description": {
+    "en": "A track system (a.k.a. rail system) installed on the floor to support and guide a patient lift, facilitating safe and efficient patient transfers."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientCareEquipment;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

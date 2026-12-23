@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:FallProtectionEquipment;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Fall Protection Equipment"
+  },
+  "description": {
+    "en": "Fixed equipment installed on a building or structure to prevent or arrest falls from height by workers."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:SafetyEquipment;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

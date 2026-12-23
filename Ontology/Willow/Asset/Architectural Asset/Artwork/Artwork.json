@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:Artwork;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Artwork"
+  },
+  "description": {
+    "en": "A work of art displayed in or on a building, such as a painting, print, sculpture, mural, or installation."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:ArchitecturalAsset;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

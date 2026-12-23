@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:SurgicalTable;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Surgical Table"
+  },
+  "description": {
+    "en": "A table, typically powered and with adjustable sections, used to support and position a patient during surgery."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:SurgicalEquipment;1",
+    "dtmi:com:willowinc:Table;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:FallProtectionAnchor;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Fall Protection Anchor"
+  },
+  "description": {
+    "en": "A rated anchorage point to which a worker's personal fall arrest, restraint, or rope access system is tied off."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:FallProtectionEquipment;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

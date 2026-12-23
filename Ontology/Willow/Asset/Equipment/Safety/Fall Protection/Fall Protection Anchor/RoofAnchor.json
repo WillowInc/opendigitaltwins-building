@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:RoofAnchor;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Roof Anchor"
+  },
+  "description": {
+    "en": "A single-point fall protection anchor, permanent or removable, fixed to a roof structure or deck."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:FallProtectionAnchor;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

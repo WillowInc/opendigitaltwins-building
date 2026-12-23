@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:InfusionChair;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Infusion Chair"
+  },
+  "description": {
+    "en": "A reclining patient chair used during extended treatments such as infusion therapy, chemotherapy, or dialysis."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+    "dtmi:com:willowinc:Chair;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

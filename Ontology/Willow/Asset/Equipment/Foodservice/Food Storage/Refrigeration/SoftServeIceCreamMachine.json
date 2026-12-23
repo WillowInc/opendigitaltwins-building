@@ -1,0 +1,18 @@
+{
+  "@id": "dtmi:com:willowinc:SoftServeIceCreamMachine;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Soft Serve Ice Cream Machine"
+  },
+  "description": {
+    "en": "A refrigerated machine that holds liquid mix in a chilled hopper and freezes it in a freezing cylinder, dispensing soft serve ice cream, frozen yogurt, or similar frozen desserts on demand."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:FoodStorageRefrigerationEquipment;1"
+  ],
+  "contents": [
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

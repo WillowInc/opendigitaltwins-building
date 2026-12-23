@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:MedicalGasMasterAlarmPanel;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Medical Gas Master Alarm Panel"
+  },
+  "description": {
+    "en": "A panel that monitors the source equipment and main supply lines of a medical gas system, such as manifolds, bulk supplies, medical air compressors, and vacuum pumps, and signals alarms at locations staffed around the clock, such as an engineering office and a continuously staffed clinical area."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:MedicalGasAlarmPanel;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

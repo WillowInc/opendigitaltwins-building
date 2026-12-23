@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:MedicalGasAlarmPanel;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Medical Gas Alarm Panel"
+  },
+  "description": {
+    "en": "A panel that monitors a medical gas system and gives audible and visual alarms when pressures, vacuum levels, or source equipment conditions go outside their normal operating range."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:MedicalLaboratoryGasEquipment;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:HospitalBed;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Hospital Bed"
+  },
+  "description": {
+    "en": "A bed designed for patient care, with adjustable height, head and foot sections, side rails, and often powered controls, used in inpatient and long-term care settings."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientCareEquipment;1",
+    "dtmi:com:willowinc:Bed;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

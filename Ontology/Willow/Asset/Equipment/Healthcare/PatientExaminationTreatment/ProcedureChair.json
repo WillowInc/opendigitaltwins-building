@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:ProcedureChair;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Procedure Chair"
+  },
+  "description": {
+    "en": "A powered patient chair that can be raised, tilted, and reclined to position a patient for examination or outpatient procedures."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+    "dtmi:com:willowinc:Chair;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

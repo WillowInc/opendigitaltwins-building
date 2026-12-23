@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:NonHazardousPharmaceuticalWasteContainer;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Non-Hazardous Pharmaceutical Waste Container"
+  },
+  "description": {
+    "en": "A container used in healthcare settings to store pharmaceutical waste that is not classified as hazardous waste."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PharmaceuticalWasteContainer;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

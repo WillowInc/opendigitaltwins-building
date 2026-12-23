@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:TreatmentTable;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Treatment Table"
+  },
+  "description": {
+    "en": "A padded, height-adjustable table used to position a patient for therapy, rehabilitation, or other treatment."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+    "dtmi:com:willowinc:Table;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

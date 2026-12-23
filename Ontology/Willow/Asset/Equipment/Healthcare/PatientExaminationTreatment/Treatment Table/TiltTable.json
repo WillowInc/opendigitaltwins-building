@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:TiltTable;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Tilt Table"
+  },
+  "description": {
+    "en": "A treatment table that tilts a secured patient from horizontal toward upright, used for autonomic and syncope testing and for rehabilitation."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:TreatmentTable;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

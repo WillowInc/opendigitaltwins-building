@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:MobilePatientLift;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Mobile Patient Lift"
+  },
+  "description": {
+    "en": "A patient lift mounted on a mobile frame used to assist in lifting and transferring patients with limited mobility, providing support and safety during patient handling and care."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientLift;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

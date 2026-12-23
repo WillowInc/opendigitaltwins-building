@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:Davit;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Davit"
+  },
+  "description": {
+    "en": "A fixed base with a mast and arm that reaches out over a roof edge or opening, used as an anchorage for rope descent, rope access, and suspended maintenance such as facade work and window cleaning."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:FallProtectionAnchor;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

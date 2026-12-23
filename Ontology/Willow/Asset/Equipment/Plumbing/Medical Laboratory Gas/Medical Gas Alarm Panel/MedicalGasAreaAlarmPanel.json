@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:MedicalGasAreaAlarmPanel;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Medical Gas Area Alarm Panel"
+  },
+  "description": {
+    "en": "A panel that monitors the pressure or vacuum of the medical gas lines serving a specific area, such as an operating suite or intensive care unit, typically downstream of the zone valves, and gives audible and visual alarms when a line goes outside its normal operating range."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:MedicalGasAlarmPanel;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

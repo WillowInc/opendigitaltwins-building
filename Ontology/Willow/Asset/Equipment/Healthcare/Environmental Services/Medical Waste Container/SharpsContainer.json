@@ -1,0 +1,19 @@
+{
+  "@id": "dtmi:com:willowinc:SharpsContainer;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Sharps Container"
+  },
+  "description": {
+    "en": "A rigid, puncture-resistant container used in healthcare settings to safely dispose of needles, scalpels, and other sharp medical instruments."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:MedicalWasteContainer;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}

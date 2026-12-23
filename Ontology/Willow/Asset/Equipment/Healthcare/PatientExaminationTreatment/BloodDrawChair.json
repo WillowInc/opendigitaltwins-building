@@ -1,0 +1,20 @@
+{
+  "@id": "dtmi:com:willowinc:BloodDrawChair;1",
+  "@type": "Interface",
+  "displayName": {
+    "en": "Blood Draw Chair"
+  },
+  "description": {
+    "en": "A patient chair with adjustable arm rests used to position a patient's arm for phlebotomy or blood donation."
+  },
+  "extends" : [
+    "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+    "dtmi:com:willowinc:Chair;1"
+  ],
+  "contents": [
+
+  ],
+  "@context": [
+    "dtmi:dtdl:context;3"
+  ]
+}
