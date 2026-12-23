@@ -12287,6 +12287,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:Artwork;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Artwork"
+    },
+    "description": {
+      "en": "A work of art displayed in or on a building, such as a painting, print, sculpture, mural, or installation."
+    },
+    "extends": [
+      "dtmi:com:willowinc:ArchitecturalAsset;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:Balcony;1",
     "@type": "Interface",
     "displayName": {
@@ -23936,6 +23953,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:FallProtectionEquipment;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Fall Protection Equipment"
+    },
+    "description": {
+      "en": "Fixed equipment installed on a building or structure to prevent or arrest falls from height by workers."
+    },
+    "extends": [
+      "dtmi:com:willowinc:SafetyEquipment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:Fan;1",
     "@type": "Interface",
     "displayName": {
@@ -30140,6 +30174,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:UltraLowTemperatureFreezer;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Ultra-Low Temperature Freezer"
+    },
+    "description": {
+      "en": "A freezer, generally of upright or chest form, that holds its contents at very low temperatures (typically -40\u00B0C to -86\u00B0C) for long-term storage of biological samples, vaccines, reagents, and other temperature-sensitive materials in laboratory, research, and healthcare settings."
+    },
+    "extends": [
+      "dtmi:com:willowinc:RefrigerationEquipment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:UnitHeater;1",
     "@type": "Interface",
     "displayName": {
@@ -32730,6 +32781,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:BeverageDispenser;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Beverage Dispenser"
+    },
+    "description": {
+      "en": "A device used in foodservice settings to dispense chilled beverages, such as a soda fountain that mixes syrup with carbonated or still water on demand."
+    },
+    "extends": [
+      "dtmi:com:willowinc:BeverageEquipment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:BilledUtilityCost;1",
     "@type": "Interface",
     "displayName": {
@@ -32815,6 +32883,24 @@
     },
     "extends": [
       "dtmi:com:willowinc:FoodPreparationEquipment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:BloodDrawChair;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Blood Draw Chair"
+    },
+    "description": {
+      "en": "A patient chair with adjustable arm rests used to position a patient\u0027s arm for phlebotomy or blood donation."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+      "dtmi:com:willowinc:Chair;1"
     ],
     "contents": [],
     "@context": [
@@ -33039,6 +33125,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:TerminalUnit;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:CeilingPatientLiftTrack;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Ceiling Patient Lift Track"
+    },
+    "description": {
+      "en": "A track system (a.k.a. rail system) installed on the ceiling to support and guide a ceiling patient lift, facilitating safe and efficient patient transfers."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientCareEquipment;1"
     ],
     "contents": [],
     "@context": [
@@ -35670,6 +35773,42 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:ExaminationLight;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Examination Light"
+    },
+    "description": {
+      "en": "A positionable task light, mounted to the ceiling or wall or on a mobile stand, used to illuminate a patient during examinations and minor procedures."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+      "dtmi:com:willowinc:Luminaire;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:ExaminationTable;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Examination Table"
+    },
+    "description": {
+      "en": "A padded, height-adjustable table, manual or powered, on which a patient sits or lies during a physical examination or minor procedure."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+      "dtmi:com:willowinc:Table;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:ExcludeFromResetCalculationsState;1",
     "@type": "Interface",
     "displayName": {
@@ -35773,6 +35912,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:AlarmState;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:FallProtectionAnchor;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Fall Protection Anchor"
+    },
+    "description": {
+      "en": "A rated anchorage point to which a worker\u0027s personal fall arrest, restraint, or rope access system is tied off."
+    },
+    "extends": [
+      "dtmi:com:willowinc:FallProtectionEquipment;1"
     ],
     "contents": [],
     "@context": [
@@ -36789,6 +36945,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:FreestandingPatientLiftTrack;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Freestanding Patient Lift Track"
+    },
+    "description": {
+      "en": "A track system (a.k.a. rail system) installed on the floor to support and guide a patient lift, facilitating safe and efficient patient transfers."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientCareEquipment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:FrequencyHighLimit;1",
     "@type": "Interface",
     "displayName": {
@@ -37342,23 +37515,6 @@
     },
     "extends": [
       "dtmi:com:willowinc:TransportEquipment;1"
-    ],
-    "contents": [],
-    "@context": [
-      "dtmi:dtdl:context;3"
-    ]
-  },
-  {
-    "@id": "dtmi:com:willowinc:HazardousPharmaceuticalWasteContainer;1",
-    "@type": "Interface",
-    "displayName": {
-      "en": "Hazardous Pharmaceutical Waste Container"
-    },
-    "description": {
-      "en": "A container used in healthcare settings to store hazardous pharmaceutical waste."
-    },
-    "extends": [
-      "dtmi:com:willowinc:HealthcareEnvironmentalServicesEquipment;1"
     ],
     "contents": [],
     "@context": [
@@ -38202,6 +38358,24 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:HospitalBed;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Hospital Bed"
+    },
+    "description": {
+      "en": "A bed designed for patient care, with adjustable height, head and foot sections, side rails, and often powered controls, used in inpatient and long-term care settings."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientCareEquipment;1",
+      "dtmi:com:willowinc:Bed;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:HotAisle;1",
     "@type": "Interface",
     "displayName": {
@@ -38893,6 +39067,24 @@
     },
     "extends": [
       "dtmi:com:willowinc:HealthcareEnvironmentalServicesEquipment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:InfusionChair;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Infusion Chair"
+    },
+    "description": {
+      "en": "A reclining patient chair used during extended treatments such as infusion therapy, chemotherapy, or dialysis."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+      "dtmi:com:willowinc:Chair;1"
     ],
     "contents": [],
     "@context": [
@@ -39890,6 +40082,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:MedicalGasAlarmPanel;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Medical Gas Alarm Panel"
+    },
+    "description": {
+      "en": "A panel that monitors a medical gas system and gives audible and visual alarms when pressures, vacuum levels, or source equipment conditions go outside their normal operating range."
+    },
+    "extends": [
+      "dtmi:com:willowinc:MedicalLaboratoryGasEquipment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:MedicalGasOutlet;1",
     "@type": "Interface",
     "displayName": {
@@ -39934,6 +40143,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:SurgicalEquipment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:MedicalWasteContainer;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Medical Waste Container"
+    },
+    "description": {
+      "en": "A container used in healthcare settings to collect and hold regulated medical waste for safe handling, transport, and disposal."
+    },
+    "extends": [
+      "dtmi:com:willowinc:HealthcareEnvironmentalServicesEquipment;1"
     ],
     "contents": [],
     "@context": [
@@ -42352,6 +42578,24 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:ProcedureChair;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Procedure Chair"
+    },
+    "description": {
+      "en": "A powered patient chair that can be raised, tilted, and reclined to position a patient for examination or outpatient procedures."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+      "dtmi:com:willowinc:Chair;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:ProjectionScreen;1",
     "@type": "Interface",
     "displayName": {
@@ -43867,6 +44111,42 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:SurgicalLight;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Surgical Light"
+    },
+    "description": {
+      "en": "A high-intensity light used to illuminate the surgical site during operations, typically with one or more light heads on positionable arms mounted to the ceiling, and providing shadow control and sterile handles."
+    },
+    "extends": [
+      "dtmi:com:willowinc:SurgicalEquipment;1",
+      "dtmi:com:willowinc:Luminaire;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:SurgicalTable;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Surgical Table"
+    },
+    "description": {
+      "en": "A table, typically powered and with adjustable sections, used to support and position a patient during surgery."
+    },
+    "extends": [
+      "dtmi:com:willowinc:SurgicalEquipment;1",
+      "dtmi:com:willowinc:Table;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:Switchboard;1",
     "@type": "Interface",
     "displayName": {
@@ -44756,6 +45036,24 @@
     },
     "extends": [
       "dtmi:com:willowinc:CardioFitnessEquipment;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:TreatmentTable;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Treatment Table"
+    },
+    "description": {
+      "en": "A padded, height-adjustable table used to position a patient for therapy, rehabilitation, or other treatment."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientExaminationTreatmentEquipment;1",
+      "dtmi:com:willowinc:Table;1"
     ],
     "contents": [],
     "@context": [
@@ -48464,6 +48762,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:CeilingPatientLift;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Ceiling Patient Lift"
+    },
+    "description": {
+      "en": "A patient lift installed on the ceiling track used to assist in lifting and transferring patients with limited mobility, providing support and safety during patient handling and care."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientLift;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:CellStageCountSensor;1",
     "@type": "Interface",
     "displayName": {
@@ -49379,6 +49694,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:OpenState;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:Davit;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Davit"
+    },
+    "description": {
+      "en": "A fixed base with a mast and arm that reaches out over a roof edge or opening, used as an anchorage for rope descent, rope access, and suspended maintenance such as facade work and window cleaning."
+    },
+    "extends": [
+      "dtmi:com:willowinc:FallProtectionAnchor;1"
     ],
     "contents": [],
     "@context": [
@@ -53559,6 +53891,40 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:MedicalGasAreaAlarmPanel;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Medical Gas Area Alarm Panel"
+    },
+    "description": {
+      "en": "A panel that monitors the pressure or vacuum of the medical gas lines serving a specific area, such as an operating suite or intensive care unit, typically downstream of the zone valves, and gives audible and visual alarms when a line goes outside its normal operating range."
+    },
+    "extends": [
+      "dtmi:com:willowinc:MedicalGasAlarmPanel;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:MedicalGasMasterAlarmPanel;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Medical Gas Master Alarm Panel"
+    },
+    "description": {
+      "en": "A panel that monitors the source equipment and main supply lines of a medical gas system, such as manifolds, bulk supplies, medical air compressors, and vacuum pumps, and signals alarms at locations staffed around the clock, such as an engineering office and a continuously staffed clinical area."
+    },
+    "extends": [
+      "dtmi:com:willowinc:MedicalGasAlarmPanel;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:MedicalGasValve;1",
     "@type": "Interface",
     "displayName": {
@@ -53706,6 +54072,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:AirTemperatureSensor;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:MobilePatientLift;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Mobile Patient Lift"
+    },
+    "description": {
+      "en": "A patient lift mounted on a mobile frame used to assist in lifting and transferring patients with limited mobility, providing support and safety during patient handling and care."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PatientLift;1"
     ],
     "contents": [],
     "@context": [
@@ -54571,6 +54954,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:MotionSensor;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:PharmaceuticalWasteContainer;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Pharmaceutical Waste Container"
+    },
+    "description": {
+      "en": "A container used in healthcare settings to collect unused, expired, or partially used pharmaceuticals for disposal."
+    },
+    "extends": [
+      "dtmi:com:willowinc:MedicalWasteContainer;1"
     ],
     "contents": [],
     "@context": [
@@ -56230,6 +56630,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:RoofAnchor;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Roof Anchor"
+    },
+    "description": {
+      "en": "A single-point fall protection anchor, permanent or removable, fixed to a roof structure or deck."
+    },
+    "extends": [
+      "dtmi:com:willowinc:FallProtectionAnchor;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:RoomPressureMonitor;1",
     "@type": "Interface",
     "displayName": {
@@ -56392,6 +56809,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:FailureAlarmState;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:SharpsContainer;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Sharps Container"
+    },
+    "description": {
+      "en": "A rigid, puncture-resistant container used in healthcare settings to safely dispose of needles, scalpels, and other sharp medical instruments."
+    },
+    "extends": [
+      "dtmi:com:willowinc:MedicalWasteContainer;1"
     ],
     "contents": [],
     "@context": [
@@ -56633,6 +57067,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:AirQualitySetpoint;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:SoftServeIceCreamMachine;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Soft Serve Ice Cream Machine"
+    },
+    "description": {
+      "en": "A refrigerated machine that holds liquid mix in a chilled hopper and freezes it in a freezing cylinder, dispensing soft serve ice cream, frozen yogurt, or similar frozen desserts on demand."
+    },
+    "extends": [
+      "dtmi:com:willowinc:FoodStorageRefrigerationEquipment;1"
     ],
     "contents": [],
     "@context": [
@@ -57090,6 +57541,24 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:StretcherChair;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Stretcher Chair"
+    },
+    "description": {
+      "en": "A wheeled patient support that converts between a seated chair and a flat stretcher, used for transport, pre-operative and post-operative care, and recovery."
+    },
+    "extends": [
+      "dtmi:com:willowinc:Stretcher;1",
+      "dtmi:com:willowinc:Chair;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:SumpOilPressureSensor;1",
     "@type": "Interface",
     "displayName": {
@@ -57290,6 +57759,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:PowerSetpoint;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:TiltTable;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Tilt Table"
+    },
+    "description": {
+      "en": "A treatment table that tilts a secured patient from horizontal toward upright, used for autonomic and syncope testing and for rehabilitation."
+    },
+    "extends": [
+      "dtmi:com:willowinc:TreatmentTable;1"
     ],
     "contents": [],
     "@context": [
@@ -62005,6 +62491,23 @@
     ]
   },
   {
+    "@id": "dtmi:com:willowinc:HazardousPharmaceuticalWasteContainer;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Hazardous Pharmaceutical Waste Container"
+    },
+    "description": {
+      "en": "A container used in healthcare settings to store hazardous pharmaceutical waste."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PharmaceuticalWasteContainer;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
     "@id": "dtmi:com:willowinc:HeaderChilledWaterTemperatureSensor;1",
     "@type": "Interface",
     "displayName": {
@@ -64527,6 +65030,23 @@
     },
     "extends": [
       "dtmi:com:willowinc:NOxAirQualitySetpoint;1"
+    ],
+    "contents": [],
+    "@context": [
+      "dtmi:dtdl:context;3"
+    ]
+  },
+  {
+    "@id": "dtmi:com:willowinc:NonHazardousPharmaceuticalWasteContainer;1",
+    "@type": "Interface",
+    "displayName": {
+      "en": "Non-Hazardous Pharmaceutical Waste Container"
+    },
+    "description": {
+      "en": "A container used in healthcare settings to store pharmaceutical waste that is not classified as hazardous waste."
+    },
+    "extends": [
+      "dtmi:com:willowinc:PharmaceuticalWasteContainer;1"
     ],
     "contents": [],
     "@context": [
